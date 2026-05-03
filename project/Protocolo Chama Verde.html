@@ -1,0 +1,2106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Protocolo Chama Verde — Ritual de 2 minutos para desinchar e recuperar disciplina</title>
+<meta name="description" content="O Protocolo Chama Verde é um ritual matinal simples, com ingredientes naturais, para desinchar, controlar a fome e recuperar a disciplina. Acesso digital instantâneo por R$27." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  /* =============== TOKENS =============== */
+  :root {
+    /* Light (warm, terrosa) */
+    --bg:            #f5efe3;       /* off-white quente */
+    --bg-soft:       #ebe2d1;       /* creme */
+    --bg-card:       #fbf7ee;       /* card */
+    --bg-muted:      #e2d6bf;       /* muted */
+    --ink:           #1f1a14;       /* texto principal */
+    --ink-soft:      #4a4236;       /* texto secundário */
+    --ink-mute:      #7a6f5e;       /* metadados */
+    --line:          #d8cbb1;       /* separadores */
+    --line-soft:     #e7dcc4;
+    --green:         #195f52;       /* verde-floresta primário */
+    --green-deep:    #103f37;
+    --green-soft:    #2c8474;
+    --gold:          #b8893a;       /* dourado/âmbar */
+    --gold-soft:     #d8a85a;
+    --danger:        #8a3a2a;
+    --shadow-sm:     0 1px 2px rgba(31,26,20,0.05), 0 1px 3px rgba(31,26,20,0.05);
+    --shadow-md:     0 6px 18px -8px rgba(31,26,20,0.18), 0 2px 6px rgba(31,26,20,0.05);
+    --shadow-lg:     0 24px 48px -20px rgba(31,26,20,0.25), 0 8px 16px -8px rgba(31,26,20,0.10);
+
+    /* Type */
+    --serif:  "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sans:   "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    /* Scale */
+    --container: 1200px;
+    --gap-1: 6px;
+    --gap-2: 12px;
+    --gap-3: 18px;
+    --gap-4: 24px;
+    --gap-5: 36px;
+    --gap-6: 56px;
+    --gap-7: 88px;
+    --radius-sm: 8px;
+    --radius:    14px;
+    --radius-lg: 22px;
+    --radius-xl: 28px;
+  }
+
+  [data-theme="dark"] {
+    --bg:            #14110c;
+    --bg-soft:       #1c1812;
+    --bg-card:       #1b1812;
+    --bg-muted:      #25201a;
+    --ink:           #f1ead9;
+    --ink-soft:      #c8bfa9;
+    --ink-mute:      #8c8170;
+    --line:          #2e2820;
+    --line-soft:     #25201a;
+    --green:         #4ec0a4;
+    --green-deep:    #0d2622;
+    --green-soft:    #2c8474;
+    --gold:          #d8a85a;
+    --gold-soft:     #e6bf7a;
+    --shadow-sm:     0 1px 2px rgba(0,0,0,0.4);
+    --shadow-md:     0 6px 18px -8px rgba(0,0,0,0.6), 0 2px 6px rgba(0,0,0,0.3);
+    --shadow-lg:     0 24px 48px -20px rgba(0,0,0,0.7);
+  }
+
+  /* =============== BASE =============== */
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.4s ease, color 0.4s ease;
+    overflow-x: hidden;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font-family: inherit; cursor: pointer; }
+
+  h1, h2, h3, h4 {
+    font-family: var(--serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin: 0;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+  p { margin: 0; text-wrap: pretty; color: var(--ink-soft); }
+
+  .container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* =============== URGENCY BAR =============== */
+  .urgency-bar {
+    position: sticky; top: 0; z-index: 50;
+    background: linear-gradient(135deg, #0d2622 0%, #103f37 50%, #195f52 100%);
+    color: #fbf7ee;
+    border-bottom: 1px solid rgba(216, 168, 90, 0.25);
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: 0 2px 14px -6px rgba(0,0,0,0.25);
+  }
+  .urgency-bar::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(40% 80% at 20% 50%, rgba(216, 168, 90, 0.18) 0%, transparent 60%),
+      radial-gradient(40% 80% at 80% 50%, rgba(216, 168, 90, 0.18) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .urgency-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 28px;
+    padding: 11px 28px;
+    max-width: var(--container);
+    margin: 0 auto;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .urgency-item {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: rgba(251, 247, 238, 0.92);
+    font-weight: 500;
+  }
+  .urgency-item svg { color: var(--gold-soft); flex-shrink: 0; }
+  .urgency-item strong {
+    color: #fbf7ee;
+    font-weight: 600;
+  }
+  .urgency-item .accent {
+    color: var(--gold-soft);
+    font-weight: 700;
+  }
+  .urgency-pulse {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #ff7a59;
+    box-shadow: 0 0 0 0 rgba(255, 122, 89, 0.7);
+    animation: urgPulse 1.6s ease-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes urgPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(255, 122, 89, 0.7); }
+    70%  { box-shadow: 0 0 0 9px rgba(255, 122, 89, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 122, 89, 0); }
+  }
+  .countdown {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--serif);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+    color: var(--gold-soft);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+  .countdown .digit-pair {
+    background: rgba(216, 168, 90, 0.12);
+    border: 1px solid rgba(216, 168, 90, 0.3);
+    padding: 3px 8px;
+    border-radius: 6px;
+    min-width: 32px;
+    text-align: center;
+    display: inline-block;
+  }
+  .countdown .colon { opacity: 0.6; }
+
+  /* =============== HEADER =============== */
+  .header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in oklab, var(--bg) 88%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+  .header.is-scrolled { border-bottom-color: var(--line); }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px;
+    height: 72px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--ink);
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .logo .logo-mark {
+    width: 34px; height: 34px;
+    display: grid; place-items: center;
+    background: var(--green);
+    border-radius: 10px;
+    color: #f5efe3;
+    transition: transform 0.5s ease;
+  }
+  .logo:hover .logo-mark { transform: rotate(-6deg); }
+
+  .nav {
+    display: flex; align-items: center; gap: 32px;
+  }
+  .nav a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    position: relative;
+  }
+  .nav a:hover { color: var(--green); }
+  .nav a::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: -6px;
+    height: 1px; background: var(--green);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .nav a:hover::after { transform: scaleX(1); }
+
+  .header-right { display: flex; align-items: center; gap: 14px; }
+
+  .theme-toggle {
+    width: 38px; height: 38px;
+    display: grid; place-items: center;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-soft);
+    transition: all 0.2s ease;
+  }
+  .theme-toggle:hover { background: var(--bg-soft); color: var(--ink); border-color: var(--line); }
+  .theme-toggle .sun { display: none; }
+  [data-theme="dark"] .theme-toggle .sun { display: block; }
+  [data-theme="dark"] .theme-toggle .moon { display: none; }
+
+  .header-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    background: var(--green);
+    color: #f5efe3;
+    border: none;
+    font-size: 13.5px; font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .header-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
+  [data-theme="dark"] .header-cta { color: #0d2622; }
+
+  /* =============== BUTTONS =============== */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: all 0.25s cubic-bezier(.2,.6,.2,1);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--green) 0%, #1f7665 60%, var(--green-soft) 100%);
+    color: #fbf7ee;
+    border: 1px solid rgba(216, 168, 90, 0.35);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.18) inset,
+      0 0 0 1px rgba(25,95,82,0.15),
+      0 12px 28px -10px rgba(25,95,82,0.55),
+      0 4px 10px -2px rgba(184, 137, 58, 0.18);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn-primary::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.28) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.8s cubic-bezier(.2,.6,.2,1);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .btn-primary:hover::before { transform: translateX(120%); }
+  [data-theme="dark"] .btn-primary { color: #0d2622; }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.18) inset,
+      0 0 0 1px rgba(216,168,90,0.5),
+      0 18px 36px -10px rgba(25,95,82,0.55),
+      0 6px 14px -2px rgba(184, 137, 58, 0.3);
+    border-color: rgba(216, 168, 90, 0.65);
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* Pulse ring for the most prominent CTAs */
+  .btn-pulse { position: relative; }
+  .btn-pulse::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: inherit;
+    border: 2px solid var(--gold-soft);
+    opacity: 0;
+    pointer-events: none;
+    animation: btnPulse 2.4s cubic-bezier(.2,.6,.2,1) infinite;
+  }
+  @keyframes btnPulse {
+    0%   { opacity: 0.55; transform: scale(0.96); }
+    70%  { opacity: 0;    transform: scale(1.10); }
+    100% { opacity: 0;    transform: scale(1.10); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn-pulse::after { display: none; }
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-secondary:hover { border-color: var(--ink); background: var(--bg-soft); }
+
+  .btn-large {
+    padding: 18px 28px;
+    font-size: 16px;
+    border-radius: 14px;
+  }
+
+  .btn .arrow { transition: transform 0.25s ease; }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  /* =============== SECTION SCAFFOLD =============== */
+  section { padding: var(--gap-7) 0; position: relative; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--green);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px; height: 1px;
+    background: var(--green);
+  }
+  [data-theme="dark"] .eyebrow { color: var(--green); }
+
+  .h-display {
+    font-size: clamp(34px, 4.6vw, 60px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+  }
+  .h-section {
+    font-size: clamp(28px, 3.2vw, 42px);
+    line-height: 1.1;
+    font-weight: 400;
+  }
+  .lead {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    line-height: 1.6;
+  }
+
+  /* =============== HERO =============== */
+  .hero {
+    padding: 56px 0 var(--gap-7);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(60% 60% at 85% 15%, color-mix(in oklab, var(--gold) 14%, transparent) 0%, transparent 65%),
+      radial-gradient(50% 50% at 10% 85%, color-mix(in oklab, var(--green) 10%, transparent) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 64px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--green) 9%, transparent);
+    color: var(--green);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--green) 18%, transparent);
+  }
+  .hero h1 {
+    margin-bottom: 22px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--green);
+    font-weight: 400;
+  }
+  .hero .lead { margin-bottom: 30px; max-width: 56ch; }
+
+  .pill-row {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 32px;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--line-soft);
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .pill svg { color: var(--green); width: 14px; height: 14px; flex-shrink: 0; }
+
+  .hero-ctas {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .hero-meta {
+    display: flex; align-items: center; gap: 24px;
+    color: var(--ink-mute);
+    font-size: 13.5px;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item { display: inline-flex; align-items: center; gap: 8px; }
+  .hero-meta svg { width: 14px; height: 14px; color: var(--green); }
+
+  /* Hero Card */
+  .hero-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    transform: rotate(0.4deg);
+    transition: transform 0.6s cubic-bezier(.2,.6,.2,1);
+  }
+  .hero-card:hover { transform: rotate(0) translateY(-3px); }
+  .hero-card-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #1f1a14;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .hero-card-prices {
+    display: flex; align-items: baseline; gap: 12px;
+    margin-bottom: 6px;
+  }
+  .price-old {
+    color: var(--ink-mute);
+    font-size: 17px;
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+  }
+  .price-now {
+    font-family: var(--serif);
+    font-size: 64px;
+    line-height: 0.95;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+  }
+  .price-now .currency { font-size: 28px; vertical-align: top; margin-right: 4px; color: var(--ink-soft); }
+  .price-sub {
+    font-size: 13.5px;
+    color: var(--ink-mute);
+    margin-bottom: 24px;
+  }
+  .hero-card-list {
+    list-style: none;
+    padding: 0; margin: 0 0 26px;
+    display: flex; flex-direction: column; gap: 12px;
+    border-top: 1px solid var(--line-soft);
+    padding-top: 22px;
+  }
+  .hero-card-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+  .hero-card-list .check {
+    flex-shrink: 0; margin-top: 2px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--green) 14%, transparent);
+    color: var(--green);
+    display: grid; place-items: center;
+  }
+  .hero-card-foot {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-mute);
+    margin-top: 16px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .hero-card .btn { width: 100%; }
+
+  /* =============== SECTION: PROBLEMA =============== */
+  .problem {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .problem-grid {
+    display: grid; grid-template-columns: 1fr 1.1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .problem h2 { margin-bottom: 0; }
+  .problem-copy { display: flex; flex-direction: column; gap: 22px; }
+  .problem-copy p { font-size: 16.5px; }
+  .check-list {
+    list-style: none;
+    padding: 0; margin: 8px 0 0;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .check-list li {
+    display: flex; align-items: flex-start; gap: 14px;
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .check-list .check {
+    flex-shrink: 0; margin-top: 2px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #f5efe3;
+    display: grid; place-items: center;
+  }
+  [data-theme="dark"] .check-list .check { color: #0d2622; }
+
+  /* =============== SECTION: TRANSFORMAÇÃO (DARK) =============== */
+  .transform {
+    background: var(--green-deep);
+    color: #f1ead9;
+    margin: 0;
+    border-radius: 0;
+  }
+  .transform::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(50% 50% at 80% 20%, color-mix(in oklab, var(--gold) 10%, transparent) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .transform .eyebrow { color: var(--gold-soft); }
+  .transform .eyebrow::before { background: var(--gold-soft); }
+  .transform h2, .transform h3, .transform h4,
+  .sequence h2, .sequence h3, .sequence h4 { color: #f5efe3; }
+  .transform .lead { color: #d8cbb1; max-width: 64ch; margin-top: 18px; }
+  .transform-head { margin-bottom: 56px; max-width: 920px; }
+
+  .metric-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    position: relative;
+  }
+  .metric-card {
+    background: rgba(245, 239, 227, 0.04);
+    border: 1px solid rgba(245, 239, 227, 0.10);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+  .metric-card:hover { border-color: rgba(245, 239, 227, 0.25); transform: translateY(-3px); }
+  .metric-num {
+    font-family: var(--serif);
+    font-size: 56px;
+    line-height: 1;
+    color: var(--gold-soft);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    margin-bottom: 22px;
+    font-variant-numeric: oldstyle-nums;
+  }
+  .metric-num .plus { color: rgba(216, 168, 90, 0.6); margin-right: 4px; }
+  .metric-card h3 {
+    font-size: 22px;
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .metric-sub {
+    color: rgba(241, 234, 217, 0.7);
+    font-size: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(241, 234, 217, 0.12);
+  }
+  .metric-card p {
+    color: rgba(241, 234, 217, 0.72);
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+
+  /* =============== SECTION: MECANISMO =============== */
+  .section-head {
+    max-width: 760px;
+    margin-bottom: 56px;
+  }
+  .section-head .lead { margin-top: 18px; }
+
+  .mech-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .mech-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  .mech-card:hover { border-color: var(--green); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .mech-num {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--green);
+    font-weight: 500;
+    margin-bottom: 24px;
+    letter-spacing: 0.04em;
+    font-feature-settings: "lnum";
+  }
+  .mech-num::before {
+    content: "";
+    display: inline-block;
+    width: 18px; height: 1px; background: var(--green);
+    vertical-align: middle;
+    margin-right: 10px;
+  }
+  .mech-card h3 {
+    font-size: 22px;
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .mech-card p { font-size: 14.5px; }
+
+  .ingredients-row {
+    margin-top: 56px;
+    padding: 24px 28px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .ingredients-row .label {
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-mute);
+    font-weight: 600;
+  }
+  .ingredients-list {
+    display: flex; gap: 18px; flex-wrap: wrap;
+    flex: 1;
+  }
+  .ingredient {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--ink);
+    font-style: italic;
+  }
+  .ingredient .leaf {
+    width: 16px; height: 16px;
+    color: var(--green);
+  }
+
+  /* =============== SECTION: OFERTA =============== */
+  .offer {
+    background:
+      radial-gradient(60% 50% at 80% 10%, color-mix(in oklab, var(--gold) 14%, transparent) 0%, transparent 60%),
+      radial-gradient(50% 50% at 10% 90%, color-mix(in oklab, var(--green) 8%, transparent) 0%, transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+    border-top: 1px solid var(--line-soft);
+    position: relative;
+  }
+  .offer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--ink) 6%, transparent) 1px, transparent 0);
+    background-size: 28px 28px;
+    opacity: 0.5;
+    mask-image: linear-gradient(180deg, transparent 0%, black 30%, black 70%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 30%, black 70%, transparent 100%);
+  }
+  .offer .container { position: relative; z-index: 1; }
+  .offer-grid {
+    display: grid; grid-template-columns: 1fr 1.1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .offer-copy h2 { margin-bottom: 22px; }
+  .offer-copy p { font-size: 16px; margin-bottom: 16px; }
+  .offer-trust {
+    display: flex; flex-direction: column; gap: 14px;
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px dashed var(--line);
+  }
+  .offer-trust-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  .offer-trust-item svg { color: var(--green); flex-shrink: 0; margin-top: 2px; width: 18px; height: 18px; }
+  .offer-trust-item strong { color: var(--ink); font-weight: 600; }
+
+  .offer-box {
+    background:
+      linear-gradient(180deg, var(--bg-card) 0%, color-mix(in oklab, var(--bg-card) 92%, var(--gold) 8%) 100%);
+    border: 1.5px solid var(--gold);
+    border-radius: var(--radius-xl);
+    padding: 40px 34px 36px;
+    box-shadow:
+      0 0 0 6px color-mix(in oklab, var(--gold) 12%, transparent),
+      0 28px 60px -22px rgba(31,26,20,0.30),
+      0 8px 18px -8px rgba(184,137,58,0.25);
+    position: relative;
+  }
+  [data-theme="dark"] .offer-box {
+    box-shadow:
+      0 0 0 6px color-mix(in oklab, var(--gold) 18%, transparent),
+      0 28px 60px -22px rgba(0,0,0,0.7),
+      0 8px 18px -8px rgba(216,168,90,0.18);
+  }
+  /* "Oferta especial" ribbon */
+  .offer-ribbon {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 9px 22px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--gold) 0%, #c9963f 50%, var(--gold-soft) 100%);
+    color: #1f1a14;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow:
+      0 8px 18px -6px rgba(184,137,58,0.55),
+      0 0 0 1px rgba(31,26,20,0.06);
+  }
+  .offer-ribbon .pulse-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #1f1a14;
+    box-shadow: 0 0 0 0 rgba(31,26,20,0.4);
+    animation: dotPulse 1.8s ease-out infinite;
+  }
+  @keyframes dotPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(31,26,20,0.5); }
+    70%  { box-shadow: 0 0 0 8px rgba(31,26,20,0); }
+    100% { box-shadow: 0 0 0 0 rgba(31,26,20,0); }
+  }
+
+  .offer-box-top {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 22px;
+    margin-top: 6px;
+  }
+  .offer-box-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+  }
+  .offer-box-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--green);
+    font-weight: 700;
+  }
+  .offer-rows {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column;
+    border-top: 1px solid var(--line-soft);
+  }
+  .offer-rows li {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--line-soft);
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    gap: 12px;
+  }
+  .offer-rows li .label-bold { color: var(--ink); font-weight: 500; }
+  .offer-rows .dots {
+    flex: 1;
+    border-bottom: 1px dotted var(--line);
+    margin: 0 4px;
+    transform: translateY(-4px);
+    min-width: 12px;
+  }
+  .offer-rows .price {
+    color: var(--ink);
+    font-feature-settings: "tnum";
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .offer-total {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-top: 10px;
+    padding-top: 18px;
+    border-top: 2px solid var(--ink);
+    font-size: 14.5px;
+    color: var(--ink-mute);
+  }
+  .offer-total .total-num {
+    font-family: var(--serif);
+    color: var(--ink-mute);
+    font-size: 18px;
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+  }
+  .offer-savings {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    background: color-mix(in oklab, var(--gold) 16%, transparent);
+    border: 1px dashed var(--gold);
+    color: var(--ink);
+    font-size: 13.5px;
+    text-align: center;
+    font-weight: 500;
+  }
+  .offer-savings strong {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  [data-theme="dark"] .offer-savings strong { color: var(--gold-soft); }
+
+  .offer-final {
+    margin-top: 18px;
+    padding: 24px 26px;
+    background:
+      linear-gradient(135deg, var(--green-deep) 0%, var(--green) 60%, #1f7665 100%);
+    border-radius: var(--radius);
+    color: #fbf7ee;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 14px 32px -14px rgba(25,95,82,0.55);
+  }
+  .offer-final::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 80% at 90% 0%, rgba(216,168,90,0.22) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  [data-theme="dark"] .offer-final { color: #fbf7ee; }
+  .offer-final > * { position: relative; }
+  .offer-final .label-strip {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    opacity: 0.92;
+    margin-bottom: 4px;
+    color: var(--gold-soft);
+    font-weight: 600;
+  }
+  .offer-final .price-final {
+    font-family: var(--serif);
+    font-size: 64px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: #fbf7ee;
+    background: linear-gradient(180deg, #fbf7ee 0%, var(--gold-soft) 110%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+  }
+  .offer-final .price-final .currency {
+    font-size: 22px;
+    margin-right: 4px;
+    vertical-align: top;
+    -webkit-text-fill-color: var(--gold-soft);
+  }
+  .offer-cta {
+    margin-top: 22px;
+  }
+  .offer-cta .btn {
+    width: 100%;
+    font-size: 17px;
+    padding: 20px 28px;
+  }
+  .offer-fineprint {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-mute);
+  }
+
+  /* =============== SECTION: CUSTO DE NÃO AGIR =============== */
+  .cost-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .cost-card {
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    background: var(--bg-card);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .cost-card::before {
+    content: "";
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+  .cost-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .cost-card .cost-num {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--gold);
+    margin-bottom: 18px;
+    letter-spacing: 0.06em;
+  }
+  .cost-card h3 {
+    font-size: 21px;
+    line-height: 1.25;
+    margin-bottom: 14px;
+  }
+  .cost-card p { font-size: 14.5px; }
+
+  /* =============== SECTION: SEQUÊNCIA (DARK) =============== */
+  .sequence {
+    background: var(--green-deep);
+    color: #f1ead9;
+  }
+  .sequence::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(40% 40% at 15% 80%, color-mix(in oklab, var(--gold) 10%, transparent) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .sequence .eyebrow { color: var(--gold-soft); }
+  .sequence .eyebrow::before { background: var(--gold-soft); }
+  /* heading colors covered by .transform/.sequence rule above */
+  .sequence .lead { color: #d8cbb1; max-width: 60ch; margin-top: 18px; }
+
+  .timeline {
+    position: relative;
+    margin-top: 56px;
+    padding-left: 48px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute; left: 14px; top: 12px; bottom: 12px;
+    width: 1px;
+    background: linear-gradient(180deg, transparent 0%, rgba(216,168,90,0.4) 12%, rgba(216,168,90,0.4) 88%, transparent 100%);
+  }
+  .step {
+    position: relative;
+    padding: 22px 0 36px;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .step:last-child { padding-bottom: 0; }
+  .step::before {
+    content: "";
+    position: absolute;
+    left: -42px; top: 30px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 5px color-mix(in oklab, var(--gold) 22%, transparent), 0 0 0 1px var(--green-deep);
+  }
+  .step-label {
+    font-family: var(--serif);
+    color: var(--gold-soft);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .step-label .num {
+    font-size: 38px;
+    line-height: 1;
+    display: block;
+    color: #f5efe3;
+    font-style: italic;
+    margin-bottom: 6px;
+    text-transform: none;
+    letter-spacing: -0.02em;
+  }
+  .step h3 {
+    font-size: 24px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .step p { color: rgba(241, 234, 217, 0.72); font-size: 15px; }
+  .step .step-meta {
+    margin-top: 14px;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: rgba(216, 168, 90, 0.85);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+  .step .step-meta::before {
+    content: "";
+    width: 14px; height: 1px;
+    background: var(--gold-soft);
+  }
+
+  /* =============== SECTION: BÔNUS =============== */
+  .bonus-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .bonus-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  .bonus-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--gold); }
+  .bonus-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--gold) 15%, transparent);
+    color: var(--gold);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 22px;
+  }
+  [data-theme="dark"] .bonus-tag { color: var(--gold-soft); background: color-mix(in oklab, var(--gold) 18%, transparent); }
+  .bonus-card h3 {
+    font-size: 21px;
+    line-height: 1.25;
+    margin-bottom: 14px;
+  }
+  .bonus-card p { font-size: 14.5px; margin-bottom: 18px; }
+  .bonus-value {
+    font-size: 13px;
+    color: var(--ink-mute);
+    padding-top: 14px;
+    border-top: 1px dashed var(--line-soft);
+  }
+  .bonus-value strong { color: var(--ink); font-weight: 600; }
+
+  /* =============== SECTION: GARANTIA + CTA =============== */
+  .guarantee {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line-soft);
+  }
+  .guarantee-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .seal {
+    width: 200px; height: 200px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .seal-ring {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    border: 2px solid var(--green);
+    display: grid; place-items: center;
+    position: relative;
+    background:
+      radial-gradient(circle, color-mix(in oklab, var(--green) 5%, transparent) 0%, transparent 70%);
+  }
+  .seal-ring::before {
+    content: "";
+    position: absolute; inset: 8px;
+    border: 1px dashed var(--green);
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: rotate 60s linear infinite;
+  }
+  @keyframes rotate { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+  .seal-inner {
+    text-align: center;
+  }
+  .seal-num {
+    font-family: var(--serif);
+    font-size: 64px;
+    line-height: 1;
+    color: var(--green);
+    font-weight: 500;
+    font-style: italic;
+  }
+  .seal-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .guarantee-block h2 { font-size: clamp(28px, 3vw, 38px); margin-bottom: 16px; }
+  .guarantee-block p { font-size: 16px; margin-bottom: 14px; max-width: 56ch; }
+  .guarantee-cta {
+    margin-top: 30px;
+    padding: 28px 32px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .guarantee-cta p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.45;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+
+  /* =============== FAQ =============== */
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.4fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .faq-list {
+    display: flex; flex-direction: column;
+    border-top: 1px solid var(--line);
+  }
+  details.faq-item {
+    border-bottom: 1px solid var(--line);
+    padding: 6px 0;
+  }
+  details.faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 22px 4px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 24px;
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink);
+    transition: color 0.2s ease;
+  }
+  details.faq-item summary::-webkit-details-marker { display: none; }
+  details.faq-item summary:hover { color: var(--green); }
+  details.faq-item .faq-icon {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    transition: all 0.3s ease;
+    margin-top: 2px;
+    color: var(--ink-soft);
+  }
+  details.faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+    background: var(--green);
+    color: #f5efe3;
+    border-color: var(--green);
+  }
+  [data-theme="dark"] details.faq-item[open] .faq-icon { color: #0d2622; }
+  .faq-body {
+    padding: 0 4px 22px;
+    font-size: 15.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    max-width: 60ch;
+  }
+
+  /* =============== FOOTER =============== */
+  .footer {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line);
+    padding: 48px 0 64px;
+    color: var(--ink-mute);
+    font-size: 13.5px;
+  }
+  .footer-inner {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 24px; flex-wrap: wrap;
+  }
+  .footer .logo { font-size: 16px; }
+  .footer .logo .logo-mark { width: 28px; height: 28px; }
+  .footer-meta { color: var(--ink-mute); }
+
+  /* =============== STICKY CTA =============== */
+  .sticky-cta {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    z-index: 60;
+    background: var(--bg-card);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -10px 30px -10px rgba(31,26,20,0.18);
+    padding: 14px 0;
+    transform: translateY(120%);
+    transition: transform 0.4s cubic-bezier(.2,.6,.2,1);
+  }
+  .sticky-cta.visible { transform: translateY(0); }
+  .sticky-cta-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+  }
+  .sticky-cta-text {
+    display: flex; flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+  }
+  .sticky-cta-text .strong {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .sticky-cta-text .strong em { color: var(--green); font-style: italic; }
+  .sticky-cta-text .meta {
+    font-size: 12.5px;
+    color: var(--ink-mute);
+  }
+  .sticky-cta .btn { flex-shrink: 0; }
+
+  /* =============== REVEAL ANIMATION =============== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.8s cubic-bezier(.2,.6,.2,1), transform 0.8s cubic-bezier(.2,.6,.2,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-stagger > * { transition-delay: var(--d, 0s); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; }
+    * { transition-duration: 0.01ms !important; animation: none !important; }
+  }
+
+  /* =============== RESPONSIVE =============== */
+  @media (max-width: 980px) {
+    .hero-grid, .problem-grid, .offer-grid, .guarantee-grid, .faq-grid { grid-template-columns: 1fr; gap: 48px; }
+    .metric-grid, .mech-grid, .cost-grid, .bonus-grid { grid-template-columns: 1fr; }
+    .step { grid-template-columns: 1fr; gap: 12px; }
+    .step::before { left: -42px; top: 12px; }
+    .nav { display: none; }
+    section { padding: 64px 0; }
+    .hero { padding-top: 36px; padding-bottom: 64px; }
+    .seal { width: 160px; height: 160px; }
+    .seal-num { font-size: 52px; }
+  }
+  @media (max-width: 720px) {
+    /* Urgency bar — empilha no mobile */
+    .urgency-inner {
+      flex-direction: column;
+      gap: 6px;
+      padding: 9px 18px;
+      font-size: 12px;
+      text-align: center;
+    }
+    .urgency-item { font-size: 12px; gap: 7px; }
+    .urgency-item svg { width: 12px; height: 12px; }
+    .countdown { font-size: 14px; }
+    .countdown .digit-pair { padding: 2px 6px; min-width: 28px; }
+
+    :root { --gap-7: 64px; }
+    .header-inner { height: 62px; }
+    .logo { font-size: 16px; }
+    .logo .logo-mark { width: 30px; height: 30px; }
+    .h-display { font-size: clamp(30px, 8.5vw, 38px); line-height: 1.08; }
+    .h-section { font-size: clamp(26px, 7vw, 32px); line-height: 1.15; }
+    .lead { font-size: 16px; }
+    section { padding: 56px 0; }
+    .hero { padding-top: 28px; padding-bottom: 48px; }
+    .hero-eyebrow { font-size: 11.5px; padding: 7px 12px; margin-bottom: 22px; }
+    .hero h1 { margin-bottom: 18px; }
+    .hero .lead { margin-bottom: 24px; }
+    .pill-row { gap: 6px; margin-bottom: 24px; }
+    .pill { font-size: 12.5px; padding: 7px 12px; }
+    .hero-meta { gap: 14px; row-gap: 10px; font-size: 13px; }
+    .hero-ctas { margin-bottom: 22px; }
+    .hero-ctas .btn { width: 100%; }
+    .btn-large { padding: 16px 22px; font-size: 15px; }
+
+    .section-head { margin-bottom: 36px; }
+    .eyebrow { font-size: 11.5px; margin-bottom: 14px; }
+    .transform-head { margin-bottom: 36px; }
+
+    /* Hero card */
+    .hero-card { padding: 24px 22px; transform: rotate(0); }
+    .price-now { font-size: 56px; }
+    .price-now .currency { font-size: 24px; }
+    .hero-card-list li { font-size: 13.5px; }
+    .hero-card-foot { font-size: 12px; }
+
+    /* Metric / mech / cost / bonus cards */
+    .metric-card, .mech-card, .cost-card, .bonus-card { padding: 26px 22px; }
+    .metric-num { font-size: 44px; margin-bottom: 16px; }
+    .metric-card h3, .mech-card h3, .cost-card h3, .bonus-card h3 { font-size: 19px; }
+    .ingredients-row { flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px; margin-top: 36px; }
+    .ingredient { font-size: 16px; }
+
+    /* Offer */
+    .offer-box { padding: 36px 22px 28px; border-radius: var(--radius-lg); }
+    .offer-ribbon { font-size: 10.5px; padding: 8px 16px; letter-spacing: 0.14em; }
+    .offer-box-top { flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 18px; }
+    .offer-box-title { font-size: 19px; }
+    .offer-rows li { font-size: 13.5px; gap: 8px; }
+    .offer-rows .dots { min-width: 8px; }
+    .offer-final { padding: 20px 22px; flex-direction: column; align-items: flex-start; }
+    .offer-final .price-final { font-size: 56px; }
+    .offer-final > div:last-child { font-size: 12.5px; }
+    .offer-cta .btn { font-size: 16px; padding: 18px 22px; }
+
+    /* Timeline */
+    .timeline { padding-left: 30px; margin-top: 36px; }
+    .timeline::before { left: 6px; }
+    .step { padding: 16px 0 28px; gap: 8px; }
+    .step::before { left: -32px; top: 18px; width: 12px; height: 12px; }
+    .step-label .num { font-size: 30px; }
+    .step h3 { font-size: 20px; }
+    .step p { font-size: 14.5px; }
+
+    /* Guarantee */
+    .seal { width: 140px; height: 140px; }
+    .seal-num { font-size: 44px; }
+    .seal-label { font-size: 10px; }
+    .guarantee-cta { padding: 22px 22px; margin-top: 22px; }
+    .guarantee-cta p { font-size: 16px; margin-bottom: 18px; }
+    .guarantee-cta .btn { width: 100%; }
+
+    /* FAQ */
+    .faq-list { border-top: none; }
+    details.faq-item summary { font-size: 16px; padding: 18px 4px; gap: 16px; }
+    details.faq-item .faq-icon { width: 22px; height: 22px; }
+    .faq-body { font-size: 14.5px; padding-bottom: 18px; }
+
+    /* Footer */
+    .footer { padding: 36px 0 48px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+  }
+  @media (max-width: 420px) {
+    .container { padding: 0 18px; }
+    .header-cta { padding: 8px 12px; font-size: 12.5px; }
+    .h-display { font-size: 28px; }
+    .price-now { font-size: 48px; }
+    .offer-final .price-final { font-size: 48px; }
+    .pill { font-size: 12px; padding: 6px 10px; }
+    .hero-card-badge { font-size: 10.5px; padding: 5px 10px; }
+    .offer-ribbon { white-space: normal; text-align: center; max-width: calc(100% - 32px); line-height: 1.3; }
+  }
+</style>
+</head>
+<body data-theme="light">
+
+<!-- ================ URGENCY BAR ================ -->
+<div class="urgency-bar" id="urgencyBar" role="region" aria-label="Oferta por tempo limitado">
+  <div class="urgency-inner">
+    <div class="urgency-item urgency-location" id="urgencyLocation">
+      <span class="urgency-pulse" aria-hidden="true"></span>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 14s5-4.5 5-9A5 5 0 0 0 3 5c0 4.5 5 9 5 9z"/>
+        <circle cx="8" cy="5" r="1.8"/>
+      </svg>
+      <span><strong id="urgCity">carregando…</strong> · <span class="accent" id="urgBuyers">—</span> compraram nas últimas 24h</span>
+    </div>
+
+    <div class="urgency-item urgency-timer">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="8" cy="9" r="5.5"/>
+        <path d="M8 6v3l2 1.5"/>
+        <path d="M6 1.5h4M8 1.5V3"/>
+      </svg>
+      <span>Oferta expira em</span>
+      <span class="countdown" id="countdown" aria-live="polite">
+        <span class="digit-pair" id="cdMin">10</span><span class="colon">:</span><span class="digit-pair" id="cdSec">00</span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- ================ HERO ================ -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-eyebrow reveal"><span class="dot"></span>Método natural, simples e diário</div>
+      <h1 class="h-display reveal" style="--d: 0.05s;">
+        A rotina de <em>2 minutos</em> que ajuda a desinchar, controlar a fome e recuperar a disciplina antes que o dia te engula.
+      </h1>
+      <p class="lead reveal" style="--d: 0.1s;">
+        Você não precisa de mais uma dieta impossível. Precisa de um ritual fácil de repetir todos os dias — com ingredientes naturais, sensação real de leveza e uma estrutura clara para sair do ciclo de culpa, inchaço e compulsão.
+      </p>
+
+      <div class="pill-row reveal" style="--d: 0.15s;">
+        <span class="pill"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>Sem promessas milagrosas</span>
+        <span class="pill"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>Ingredientes acessíveis</span>
+        <span class="pill"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>Aplicação imediata</span>
+        <span class="pill"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>Entrega digital instantânea</span>
+      </div>
+
+      <div class="hero-ctas reveal" style="--d: 0.2s;">
+        <a href="SEU-LINK-AQUI" class="btn btn-primary btn-large">
+          Quero começar hoje por R$27
+          <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+
+      <div class="hero-meta reveal" style="--d: 0.25s;">
+        <span class="hero-meta-item">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="12" height="9" rx="1.5"/><path d="M2 7h12M5 2v3M11 2v3" stroke-linecap="round"/></svg>
+          Acesso pelo celular ou desktop
+        </span>
+        <span class="hero-meta-item">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2" stroke-linecap="round"/></svg>
+          Liberação em até 2 minutos
+        </span>
+        <span class="hero-meta-item">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 1.5L3 4v4c0 3 2.5 5.5 5 6.5 2.5-1 5-3.5 5-6.5V4l-5-2.5z"/></svg>
+          7 dias de garantia
+        </span>
+      </div>
+    </div>
+
+    <aside class="hero-card reveal" style="--d: 0.3s;" aria-label="Oferta de entrada">
+      <span class="hero-card-badge">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="2.5"/></svg>
+        Oferta de entrada
+      </span>
+      <div class="hero-card-prices">
+        <span class="price-old">R$97</span>
+      </div>
+      <div class="price-now"><span class="currency">R$</span>27</div>
+      <p class="price-sub">Pagamento único · Acesso vitalício</p>
+
+      <ul class="hero-card-list">
+        <li>
+          <span class="check"><svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong style="color: var(--ink);">Protocolo completo</strong> com receita matinal e passo a passo</span>
+        </li>
+        <li>
+          <span class="check"><svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong style="color: var(--ink);">Tabela de horários</strong> e variações para cada perfil</span>
+        </li>
+        <li>
+          <span class="check"><svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong style="color: var(--ink);">Plano de 7 dias</strong> guiado para começar com leveza</span>
+        </li>
+        <li>
+          <span class="check"><svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong style="color: var(--ink);">Lista de compras</strong> para 30 dias + bônus estratégicos</span>
+        </li>
+      </ul>
+
+      <a href="SEU-LINK-AQUI" class="btn btn-primary btn-large btn-pulse">
+        Liberar meu acesso agora
+        <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+      <p class="hero-card-foot">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke-linecap="round"/></svg>
+        Compra segura · Acesso digital instantâneo
+      </p>
+    </aside>
+  </div>
+</section>
+
+<!-- ================ PROBLEMA ================ -->
+<section class="problem" id="beneficios">
+  <div class="container problem-grid">
+    <div class="problem-head">
+      <div class="eyebrow reveal">O problema real</div>
+      <h2 class="h-section reveal" style="--d: 0.05s;">Seu maior inimigo não é a comida. É a sensação de <em style="font-style: italic; color: var(--green);">perder o controle</em> todos os dias.</h2>
+    </div>
+    <div class="problem-copy reveal" style="--d: 0.1s;">
+      <p>Muita gente não fracassa porque é fraca. Fracassa porque tenta mudar tudo de uma vez, enquanto o corpo continua inchado, com fome fora de hora e uma mente cansada de recomeçar.</p>
+      <p>O Protocolo Chama Verde foi criado para atacar o início desse ciclo: um ponto de virada simples pela manhã, antes da ansiedade, da correria e da compulsão dominarem o seu dia.</p>
+
+      <ul class="check-list">
+        <li>
+          <span class="check"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span>Quando você acorda desinchando e com menos fome, toma decisões melhores ao longo do dia.</span>
+        </li>
+        <li>
+          <span class="check"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span>Quando existe um ritual rápido e gostoso, a adesão sobe e a desistência cai.</span>
+        </li>
+        <li>
+          <span class="check"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span>Quando o processo parece possível, você para de se sabotar.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================ TRANSFORMAÇÃO ================ -->
+<section class="transform">
+  <div class="container">
+    <div class="transform-head reveal">
+      <div class="eyebrow">Transformação percebida</div>
+      <h2 class="h-section">O que você sente, conquista e <em style="font-style: italic; color: var(--gold-soft);">volta a desejar</em> quando entra no protocolo.</h2>
+      <p class="lead">Você não está comprando um PDF. Está comprando o começo de uma nova identidade: mais leve, mais segura, mais dona de si.</p>
+    </div>
+
+    <div class="metric-grid">
+      <article class="metric-card reveal" style="--d: 0.05s;">
+        <div class="metric-num"><span class="plus">+</span>Leveza</div>
+        <h3>Menos inchaço visível</h3>
+        <p class="metric-sub">Roupas que voltam a vestir bem nas primeiras semanas.</p>
+        <p>O ritual matinal estimula digestão e reduz retenção, devolvendo a sensação de barriga vazia, leve e disposta — antes mesmo da balança refletir mudança.</p>
+      </article>
+      <article class="metric-card reveal" style="--d: 0.1s;">
+        <div class="metric-num"><span class="plus">+</span>Controle</div>
+        <h3>Menos ataques de fome</h3>
+        <p class="metric-sub">Saciedade sustentada no meio da manhã e da tarde.</p>
+        <p>A combinação de fibras, chás termogênicos e horários certos quebra o ciclo de fome ansiosa e te deixa decidir o que comer, em vez de reagir ao impulso.</p>
+      </article>
+      <article class="metric-card reveal" style="--d: 0.15s;">
+        <div class="metric-num"><span class="plus">+</span>Confiança</div>
+        <h3>Disciplina mais fácil</h3>
+        <p class="metric-sub">Hábito que se mantém sem motivação.</p>
+        <p>Quando o ritual é curto e os primeiros sinais aparecem rápido, a constância deixa de depender de força de vontade — e vira uma identidade que se reforça sozinha.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================ MECANISMO ================ -->
+<section id="mecanismo">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Mecanismo simples</div>
+      <h2 class="h-section">O diferencial não está em <em style="font-style: italic; color: var(--green);">inventar moda.</em> Está em combinar o que funciona de forma prática.</h2>
+    </div>
+
+    <div class="mech-grid">
+      <article class="mech-card reveal" style="--d: 0.05s;">
+        <div class="mech-num">01</div>
+        <h3>Ritual de 2 minutos</h3>
+        <p>Baixa fricção, alta adesão. O segredo de qualquer hábito que dura é caber no seu pior dia, não no seu melhor. Foi assim que desenhamos a rotina — para sobreviver à pressa e à preguiça.</p>
+      </article>
+      <article class="mech-card reveal" style="--d: 0.1s;">
+        <div class="mech-num">02</div>
+        <h3>Ingredientes conhecidos</h3>
+        <p>Chá verde, gengibre, hibisco, psyllium, canela. Nada exótico, nada caro. Tudo encontrado em mercados e ervanárias comuns — porque ingrediente difícil é desculpa pronta para desistir.</p>
+      </article>
+      <article class="mech-card reveal" style="--d: 0.15s;">
+        <div class="mech-num">03</div>
+        <h3>Sensação rápida</h3>
+        <p>Desinchar e reduzir fome antes da balança confirmar qualquer coisa. A vitória inicial é sensorial — e isso é o que mantém a mente engajada nas primeiras semanas, quando todo mundo costuma desistir.</p>
+      </article>
+    </div>
+
+    <div class="ingredients-row reveal">
+      <span class="label">Ingredientes-chave</span>
+      <div class="ingredients-list">
+        <span class="ingredient"><svg class="leaf" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1c-3 0-6 3-6 7 0 3 2 6 6 7 4-1 6-4 6-7 0-4-3-7-6-7zm0 3c2 1 3 3 3 5s-1 4-3 4-3-2-3-4 1-4 3-5z"/></svg>Chá verde</span>
+        <span class="ingredient"><svg class="leaf" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1c-3 0-6 3-6 7 0 3 2 6 6 7 4-1 6-4 6-7 0-4-3-7-6-7zm0 3c2 1 3 3 3 5s-1 4-3 4-3-2-3-4 1-4 3-5z"/></svg>Gengibre</span>
+        <span class="ingredient"><svg class="leaf" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1c-3 0-6 3-6 7 0 3 2 6 6 7 4-1 6-4 6-7 0-4-3-7-6-7zm0 3c2 1 3 3 3 5s-1 4-3 4-3-2-3-4 1-4 3-5z"/></svg>Hibisco</span>
+        <span class="ingredient"><svg class="leaf" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1c-3 0-6 3-6 7 0 3 2 6 6 7 4-1 6-4 6-7 0-4-3-7-6-7zm0 3c2 1 3 3 3 5s-1 4-3 4-3-2-3-4 1-4 3-5z"/></svg>Psyllium</span>
+        <span class="ingredient"><svg class="leaf" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1c-3 0-6 3-6 7 0 3 2 6 6 7 4-1 6-4 6-7 0-4-3-7-6-7zm0 3c2 1 3 3 3 5s-1 4-3 4-3-2-3-4 1-4 3-5z"/></svg>Canela</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ OFERTA ================ -->
+<section class="offer" id="oferta">
+  <div class="container offer-grid">
+    <div class="offer-copy reveal">
+      <div class="eyebrow">Tudo que você recebe</div>
+      <h2 class="h-section">Uma oferta <em style="font-style: italic; color: var(--green);">pequena no preço,</em> grande na percepção.</h2>
+      <p>Cada componente foi pensado para resolver uma objeção real: dúvida prática, medo de não conseguir manter, falta de roteiro. Você abre o material e já sabe o que fazer no primeiro dia.</p>
+      <p>Pagamento único, acesso imediato, sem mensalidade. A intenção é que o "preço" não seja o seu problema — sua decisão deveria ser sobre tempo e energia, não sobre dinheiro.</p>
+
+      <div class="offer-trust">
+        <div class="offer-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4z"/><path d="M9 12l2 2 4-4" stroke-linecap="round"/></svg>
+          <span><strong>Compra protegida</strong> — 7 dias de garantia incondicional pela plataforma.</span>
+        </div>
+        <div class="offer-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4" stroke-linecap="round"/></svg>
+          <span><strong>Pagamento único</strong> — sem assinatura, sem cobranças escondidas, sem renovação automática.</span>
+        </div>
+        <div class="offer-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+          <span><strong>Liberação imediata</strong> — você recebe acesso por e-mail em poucos minutos.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="offer-box reveal" style="--d: 0.1s;">
+      <span class="offer-ribbon">
+        <span class="pulse-dot"></span>
+        Oferta especial · 72% OFF
+      </span>
+      <div class="offer-box-top">
+        <span class="offer-box-title">O que está incluído</span>
+        <span class="offer-box-tag">Valor real R$262</span>
+      </div>
+      <ul class="offer-rows">
+        <li>
+          <span class="label-bold">Protocolo Chama Verde</span>
+          <span class="dots"></span>
+          <span class="price">R$97</span>
+        </li>
+        <li>
+          <span>Receita completa + passo a passo</span>
+          <span class="dots"></span>
+          <span class="price">R$27</span>
+        </li>
+        <li>
+          <span>Tabela de horários e variações</span>
+          <span class="dots"></span>
+          <span class="price">R$37</span>
+        </li>
+        <li>
+          <span>Plano de 7 dias para começar certo</span>
+          <span class="dots"></span>
+          <span class="price">R$47</span>
+        </li>
+        <li>
+          <span>Lista de compras para 30 dias</span>
+          <span class="dots"></span>
+          <span class="price">R$17</span>
+        </li>
+        <li>
+          <span><span style="color: var(--gold); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; font-size: 11px; margin-right: 8px;">Bônus</span>7 erros que travam resultados</span>
+          <span class="dots"></span>
+          <span class="price">R$37</span>
+        </li>
+      </ul>
+      <div class="offer-total">
+        <span>Valor total percebido</span>
+        <span class="total-num">R$262</span>
+      </div>
+
+      <div class="offer-savings">
+        Economia hoje: <strong>R$235</strong> · você paga menos de <strong>10%</strong> do valor cheio
+      </div>
+
+      <div class="offer-final">
+        <div>
+          <div class="label-strip">Hoje por apenas</div>
+          <div class="price-final"><span class="currency">R$</span>27</div>
+        </div>
+        <div style="font-size: 13px; opacity: 0.92; max-width: 180px; line-height: 1.45; color: #d8cbb1;">
+          Pagamento único.<br/>Acesso imediato.
+        </div>
+      </div>
+
+      <div class="offer-cta">
+        <a href="SEU-LINK-AQUI" class="btn btn-primary btn-large btn-pulse">
+          Quero garantir meu acesso agora
+          <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+      <p class="offer-fineprint">Sem mensalidade · Sem assinatura escondida · Acesso imediato</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================ CUSTO DE NÃO AGIR ================ -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Narrativa de mudança</div>
+      <h2 class="h-section">O que você continua perdendo se sair dessa página <em style="font-style: italic; color: var(--gold);">sem agir.</em></h2>
+    </div>
+
+    <div class="cost-grid">
+      <article class="cost-card reveal" style="--d: 0.05s;">
+        <div class="cost-num">— 01</div>
+        <h3>Continuar no mesmo ciclo</h3>
+        <p>Acordar prometendo começar, sem estrutura e com culpa. O dia escorrega entre decisões pequenas — e à noite, a sensação de "amanhã eu começo de verdade" volta a se repetir.</p>
+      </article>
+      <article class="cost-card reveal" style="--d: 0.1s;">
+        <div class="cost-num">— 02</div>
+        <h3>Seguir sem rotina prática</h3>
+        <p>Cada decisão dependendo de motivação que some no primeiro obstáculo. Sem roteiro, qualquer imprevisto vira desculpa, qualquer desconforto vira parada, qualquer parada vira recomeço.</p>
+      </article>
+      <article class="cost-card reveal" style="--d: 0.15s;">
+        <div class="cost-num">— 03</div>
+        <h3>Adiar a própria mudança</h3>
+        <p>O custo real não é R$27. É continuar gastando energia emocional em tentativas frustradas — e ir somando meses de "ainda não" enquanto o corpo e a mente cobram um caminho mais leve.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SEQUÊNCIA ================ -->
+<section class="sequence">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Como usar</div>
+      <h2 class="h-section">Estrutura clara para você aplicar do <em style="font-style: italic; color: var(--gold-soft);">primeiro ao último dia.</em></h2>
+      <p class="lead">Cada passo foi desenhado para reduzir fricção e te entregar um sinal de progresso antes que a motivação acabe.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="step reveal">
+        <div class="step-label">
+          <span class="num">01</span>
+          Passo um
+        </div>
+        <div>
+          <h3>Prepare sua bebida matinal</h3>
+          <p>Dois minutos. Em jejum. Com a receita guiada e as proporções exatas para começar a sentir leveza ainda na primeira semana — sem inventar, sem improvisar.</p>
+          <span class="step-meta">Duração: 2 minutos</span>
+        </div>
+      </div>
+
+      <div class="step reveal" style="--d: 0.05s;">
+        <div class="step-label">
+          <span class="num">02</span>
+          Passo dois
+        </div>
+        <div>
+          <h3>Observe seu corpo</h3>
+          <p>Inchaço, fome, energia, humor. Os primeiros sinais aparecem nas primeiras 48h — e o que você nota agora vira combustível para continuar nos dias mais difíceis.</p>
+          <span class="step-meta">Janela: primeiras 48 horas</span>
+        </div>
+      </div>
+
+      <div class="step reveal" style="--d: 0.1s;">
+        <div class="step-label">
+          <span class="num">03</span>
+          Passo três
+        </div>
+        <div>
+          <h3>Siga o plano de 7 dias</h3>
+          <p>Roteiro incluído para os primeiros resultados. Você não precisa decidir nada — basta seguir o que está escrito, dia após dia, e deixar a estrutura fazer o trabalho.</p>
+          <span class="step-meta">Período: dias 1 ao 7</span>
+        </div>
+      </div>
+
+      <div class="step reveal" style="--d: 0.15s;">
+        <div class="step-label">
+          <span class="num">04</span>
+          Passo quatro
+        </div>
+        <div>
+          <h3>Estabeleça o ritual</h3>
+          <p>Quando vira hábito, o resultado se sustenta sem esforço. A repetição diária deixa de ser um exercício de força de vontade — e passa a ser parte da forma como você acorda.</p>
+          <span class="step-meta">A partir do dia 8</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ BÔNUS ================ -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Bônus estratégicos</div>
+      <h2 class="h-section">Mais desejo, mais valor percebido, <em style="font-style: italic; color: var(--gold);">menos objeção.</em></h2>
+    </div>
+
+    <div class="bonus-grid">
+      <article class="bonus-card reveal" style="--d: 0.05s;">
+        <span class="bonus-tag">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="2.5"/></svg>
+          Bônus 01
+        </span>
+        <h3>Lista de compras enxuta</h3>
+        <p>Elimina dúvida prática e acelera o início. Você sai do supermercado em 15 minutos com tudo que precisa para os primeiros 30 dias — sem rodar corredor atrás de ingredientes que ninguém vende.</p>
+        <p class="bonus-value"><strong>Valor avulso:</strong> R$17</p>
+      </article>
+      <article class="bonus-card reveal" style="--d: 0.1s;">
+        <span class="bonus-tag">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="2.5"/></svg>
+          Bônus 02
+        </span>
+        <h3>Plano de 7 dias guiado</h3>
+        <p>Roteiro curto reduz medo de abandono. Cada dia tem uma instrução simples e um sinal a observar — então você sempre sabe o que fazer e nunca olha pro material pensando "por onde eu começo?".</p>
+        <p class="bonus-value"><strong>Valor avulso:</strong> R$47</p>
+      </article>
+      <article class="bonus-card reveal" style="--d: 0.15s;">
+        <span class="bonus-tag">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="2.5"/></svg>
+          Bônus 03
+        </span>
+        <h3>7 erros que travam resultados</h3>
+        <p>Tira a culpa de quem tentou antes. A maioria das falhas não é falta de esforço — é seguir um padrão que sabota silenciosamente. Você descobre quais e como sair de cada um deles.</p>
+        <p class="bonus-value"><strong>Valor avulso:</strong> R$37</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================ GARANTIA + CTA FINAL ================ -->
+<section class="guarantee">
+  <div class="container guarantee-grid">
+    <div class="seal reveal">
+      <div class="seal-ring">
+        <div class="seal-inner">
+          <div class="seal-num">7</div>
+          <div class="seal-label">Dias / Garantia</div>
+        </div>
+      </div>
+    </div>
+    <div class="guarantee-block reveal" style="--d: 0.1s;">
+      <h2 class="h-section">Compra <em style="font-style: italic; color: var(--green);">sem risco.</em></h2>
+      <p>Se nos primeiros 7 dias você sentir que o protocolo não é para você, pode solicitar reembolso pela plataforma. Sem perguntas, sem burocracia, sem precisar provar nada.</p>
+      <p>A intenção é que o seu único compromisso seja experimentar. Se a proposta não cumprir o que combinamos, a responsabilidade é nossa, não sua.</p>
+
+      <div class="guarantee-cta">
+        <p>"Você não precisa esperar a próxima segunda. Por R$27, hoje você recebe um caminho simples para começar a recuperar leveza, controle e confiança."</p>
+        <a href="SEU-LINK-AQUI" class="btn btn-primary btn-large btn-pulse">
+          Sim, quero mudar minha rotina agora
+          <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ FAQ ================ -->
+<section id="perguntas">
+  <div class="container faq-grid">
+    <div class="faq-head reveal">
+      <div class="eyebrow">Perguntas frequentes</div>
+      <h2 class="h-section">Objeções respondidas com <em style="font-style: italic; color: var(--green);">clareza,</em> sem esconder nada.</h2>
+      <p class="lead" style="margin-top: 20px;">Se sua dúvida não está aqui, vale dar uma olhada na seção de garantia — a ideia é que você possa começar sem precisar de coragem para apostar.</p>
+    </div>
+
+    <div class="faq-list reveal" style="--d: 0.05s;">
+      <details class="faq-item" name="faq">
+        <summary>
+          Esse produto promete emagrecimento milagroso?
+          <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span>
+        </summary>
+        <div class="faq-body">Não. A proposta é criar uma rotina favorável com ingredientes naturais — um ponto de virada simples pela manhã que ajuda a desinchar, controlar a fome e construir constância. Resultados variam conforme estilo de vida, alimentação geral e individualidade.</div>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>
+          Em quanto tempo sinto algo?
+          <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span>
+        </summary>
+        <div class="faq-body">As primeiras percepções buscadas são leveza e redução de inchaço nas primeiras 48 horas. Mudanças mais consolidadas em fome, energia e disciplina aparecem ao longo dos primeiros 7 a 14 dias de aplicação consistente.</div>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>
+          É difícil de seguir?
+          <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span>
+        </summary>
+        <div class="faq-body">Não. Foi desenhado para ser simples e encaixar na rotina real — leva cerca de dois minutos pela manhã, com ingredientes acessíveis. A baixa fricção é parte central do método: o que dura precisa caber no seu pior dia.</div>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>
+          O acesso é enviado como?
+          <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span>
+        </summary>
+        <div class="faq-body">Digital, liberado imediatamente após a compra. Você recebe um e-mail com login da plataforma e acesso vitalício a todos os materiais — celular, tablet ou computador.</div>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>
+          Serve para qualquer pessoa?
+          <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span>
+        </summary>
+        <div class="faq-body">É importante respeitar restrições individuais. Gestantes, lactantes e pessoas que usam medicamentos contínuos devem consultar profissional de saúde de confiança antes de começar. O protocolo é uma rotina alimentar leve, não substitui acompanhamento médico.</div>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>
+          Por que está tão barato?
+          <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span>
+        </summary>
+        <div class="faq-body">Estratégia de produto de entrada. Preço baixo, alta escala, confiança no primeiro contato. A intenção é que o valor não seja o filtro — quem entra agora paga menos pelo material completo do que pagaria por um almoço, em troca da chance de testar sem peso na decisão.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================ FOOTER ================ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2.5C12 2.5 7 7 7 12.5C7 16.6 9.24 19.5 12 19.5C14.76 19.5 17 16.6 17 12.5C17 11.3 16.76 10.2 16.4 9.2C15.6 11 14.4 12 13 12C13.4 9 13 6.5 12 2.5Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span>Protocolo Chama Verde</span>
+    </a>
+    <span class="footer-meta">© 2026 · Produto digital · Suporte: contato@chamaverde.com.br</span>
+  </div>
+</footer>
+
+<script>
+  // ===== Theme toggle removed =====
+  (function () {
+    const stored = localStorage.getItem('cv-theme');
+    if (stored === 'dark' || (stored === null && matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.body.dataset.theme = 'dark';
+    }
+  })();
+
+  // ===== Header scrolled state removed (header removed) =====
+
+  // ===== Sticky CTA removed =====
+
+  // ===== Reveal on scroll =====
+  (function () {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(e => e.classList.add('visible'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => io.observe(el));
+  })();
+
+  // ===== FAQ: close others when opening one =====
+  // (Native behavior with name="faq" handles this in modern browsers; fallback for older)
+  (function () {
+    if ('HTMLDetailsElement' in window) {
+      const supportsName = 'name' in HTMLDetailsElement.prototype;
+      if (supportsName) return;
+    }
+    const items = document.querySelectorAll('details.faq-item');
+    items.forEach(item => {
+      item.addEventListener('toggle', () => {
+        if (item.open) {
+          items.forEach(other => { if (other !== item) other.open = false; });
+        }
+      });
+    });
+  })();
+  // ===== Urgency: location + buyer count =====
+  (function () {
+    const cityEl   = document.getElementById('urgCity');
+    const buyersEl = document.getElementById('urgBuyers');
+
+    // Plausible buyer count derived from a stable seed per city
+    function buyerCountFor(city) {
+      let h = 0;
+      const s = (city || 'BR').toLowerCase();
+      for (let i = 0; i < s.length; i++) h = ((h << 5) - h) + s.charCodeAt(i);
+      const n = 38 + (Math.abs(h) % 84); // 38–121
+      return n.toString();
+    }
+
+    function setLocation(city, region) {
+      const display = city && region
+        ? city + ' / ' + region
+        : (city || region || 'sua região');
+      cityEl.textContent = display;
+      buyersEl.textContent = buyerCountFor(city || region);
+    }
+
+    // Cache for 24h to avoid hammering the API
+    const cached = (() => {
+      try {
+        const raw = localStorage.getItem('cv-geo');
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (Date.now() - parsed.t > 24 * 60 * 60 * 1000) return null;
+        return parsed;
+      } catch (e) { return null; }
+    })();
+
+    if (cached && cached.city) {
+      setLocation(cached.city, cached.region);
+    } else {
+      // Free, no-key IP geo. Fallback gracefully on failure.
+      fetch('https://ipapi.co/json/', { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(data => {
+          const city   = data.city   || '';
+          const region = data.region_code || data.region || 'BR';
+          try {
+            localStorage.setItem('cv-geo', JSON.stringify({ city, region, t: Date.now() }));
+          } catch (e) {}
+          setLocation(city, region);
+        })
+        .catch(() => setLocation('sua região', ''));
+    }
+  })();
+
+  // ===== Urgency countdown (10 min, persisted) =====
+  (function () {
+    const minEl = document.getElementById('cdMin');
+    const secEl = document.getElementById('cdSec');
+    const DURATION = 10 * 60 * 1000; // 10 minutes
+    const KEY = 'cv-cd-end';
+
+    let end;
+    try {
+      const stored = parseInt(localStorage.getItem(KEY) || '0', 10);
+      if (stored && stored > Date.now()) {
+        end = stored;
+      } else {
+        end = Date.now() + DURATION;
+        localStorage.setItem(KEY, String(end));
+      }
+    } catch (e) {
+      end = Date.now() + DURATION;
+    }
+
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+    function tick() {
+      let remaining = end - Date.now();
+      if (remaining <= 0) {
+        // When it hits zero, restart silently (keeps urgency live across long sessions)
+        end = Date.now() + DURATION;
+        try { localStorage.setItem(KEY, String(end)); } catch (e) {}
+        remaining = DURATION;
+      }
+      const totalSec = Math.floor(remaining / 1000);
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      minEl.textContent = pad(m);
+      secEl.textContent = pad(s);
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
+
+</body>
+</html>
